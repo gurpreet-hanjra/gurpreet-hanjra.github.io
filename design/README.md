@@ -34,6 +34,8 @@
 - Done: `js/inspect.js` (labels), `js/main.js` (inspect toggle), and in `index.html` the skip link, inspect button and status message. Results strip done too.
 - Restyle done: Mona Sans in `fonts/`, screenshots moved to `images/`, split hero, pill buttons, outlined project boxes. Light only. All tests pass (20 unit, 44 browser).
 
+- Follow-ups: the pause button sits above the moving text, hovering pauses the strip, the hero card links to the aml-mini-agent repo in a new tab, and the Verimi stories have drawings (`mockups/verimi-art.html`). Smooth scrolling respects Reduce motion. All tests pass (20 unit, 56 browser).
+
 ## Decided on 21 December
 - **Mobile navigation:** the section links wrap onto their own row at 375px, with no menu button.
 - **Message position:** while inspecting, the status message sits below the button (now tested).

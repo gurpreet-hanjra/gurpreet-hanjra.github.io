@@ -107,6 +107,18 @@ test.describe('layout', () => {
     await expect(page.getByRole('button', { name: /menu/i })).toHaveCount(0);
   });
 
+  test('scrolls smoothly to a section when a top bar link is clicked', async ({ page }) => {
+    expect(await page.evaluate(() => getComputedStyle(document.documentElement).scrollBehavior)).toBe('smooth');
+  });
+
+  test.describe('with reduced motion', () => {
+    test.use({ reducedMotion: 'reduce' });
+
+    test('jumps straight to the section instead of scrolling smoothly', async ({ page }) => {
+      expect(await page.evaluate(() => getComputedStyle(document.documentElement).scrollBehavior)).toBe('auto');
+    });
+  });
+
   test('section links in the top bar jump to their sections', async ({ page }) => {
     const nav = page.getByRole('navigation', { name: 'Sections' });
     for (const [link, heading] of [
@@ -146,7 +158,7 @@ test.describe('content stays the same during the redesign', () => {
   test('keeps the contact and profile links', async ({ page }) => {
     const banner = page.getByRole('banner');
     await expect(banner.getByRole('link', { name: 'Email me' })).toHaveAttribute('href', 'mailto:gurpreet.hanjra@gmail.com');
-    await expect(banner.getByRole('link', { name: 'GitHub' })).toHaveAttribute('href', 'https://github.com/gurpreet-hanjra');
+    await expect(banner.getByRole('link', { name: 'GitHub', exact: true })).toHaveAttribute('href', 'https://github.com/gurpreet-hanjra');
     await expect(banner.getByRole('link', { name: 'LinkedIn' })).toHaveAttribute('href', 'https://linkedin.com/in/gurpreethanjra');
     await expect(page.getByRole('contentinfo').getByRole('link', { name: 'gurpreet.hanjra@gmail.com' })).toHaveAttribute(
       'href',
@@ -157,6 +169,16 @@ test.describe('content stays the same during the redesign', () => {
   test('keeps the project screenshots with their descriptions', async ({ page }) => {
     await expect(page.getByRole('img', { name: 'Fitness dashboard with a weight trend chart and workout advice' })).toBeVisible();
     await expect(page.getByRole('img', { name: 'Journal entry form with a mood choice and a week strip' })).toBeVisible();
+  });
+});
+
+test.describe('hero card', () => {
+  test('links the hero sample run to its GitHub project in a new tab', async ({ page }) => {
+    const link = page.getByRole('banner').getByRole('link', { name: 'aml-mini-agent on GitHub (opens in a new tab)' });
+    await expect(link).toBeVisible();
+    await expect(link).toHaveAttribute('href', 'https://github.com/gurpreet-hanjra/aml-mini-agent');
+    await expect(link).toHaveAttribute('target', '_blank');
+    await expect(link).toHaveAttribute('rel', /noopener/);
   });
 });
 
@@ -261,6 +283,48 @@ test.describe('results strip', () => {
 
     await results(page).getByRole('button', { name: 'Play scrolling results' }).click();
     expect(await runningAnimations(results(page))).toBeGreaterThan(0);
+  });
+
+  test('keeps the pause button on top of the moving text at any point in the loop', async ({ page }) => {
+    // Screen-position checks only work in view; at 375px the strip starts below the first screen.
+    await results(page).scrollIntoViewIfNeeded();
+    // Jump halfway through the loop, when the text has scrolled under the button.
+    await results(page).evaluate((el) => {
+      for (const a of el.getAnimations({ subtree: true })) a.currentTime = (Number(a.effect?.getComputedTiming().duration) || 0) / 2;
+    });
+    const pause = results(page).getByRole('button', { name: 'Pause scrolling results' });
+    const onTop = await pause.evaluate((button) => {
+      const r = button.getBoundingClientRect();
+      return button.contains(document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2));
+    });
+    expect(onTop, 'moving text covers the pause button').toBe(true);
+
+    await pause.click();
+    expect(await runningAnimations(results(page))).toBe(0);
+  });
+
+  test('pauses while the pointer is over the moving text, and resumes when it leaves', async ({ page }) => {
+    // Screen-position checks only work in view; at 375px the strip starts below the first screen.
+    await results(page).scrollIntoViewIfNeeded();
+    const box = await results(page).boundingBox();
+    expect(box).not.toBeNull();
+    if (!box) return;
+    await page.mouse.move(box.x + box.width * 0.6, box.y + box.height / 2);
+    await expect.poll(() => runningAnimations(results(page))).toBe(0);
+
+    await page.mouse.move(box.x + box.width * 0.6, box.y - 40);
+    await expect.poll(() => runningAnimations(results(page))).toBeGreaterThan(0);
+  });
+
+  test('stays paused after the pointer leaves, when the pause button stopped it', async ({ page }) => {
+    await results(page).getByRole('button', { name: 'Pause scrolling results' }).click();
+    const box = await results(page).boundingBox();
+    expect(box).not.toBeNull();
+    if (!box) return;
+    await page.mouse.move(box.x + box.width * 0.6, box.y + box.height / 2);
+    await page.mouse.move(box.x + box.width * 0.6, box.y - 40);
+    expect(await runningAnimations(results(page))).toBe(0);
+    await expect(results(page).getByRole('button', { name: 'Play scrolling results' })).toBeVisible();
   });
 
   test.describe('with reduced motion', () => {

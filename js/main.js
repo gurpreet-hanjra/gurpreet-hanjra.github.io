@@ -18,7 +18,9 @@ function setUpInspect(button, status) {
   /** @param {boolean} on */
   function render(on) {
     document.documentElement.classList.toggle('inspecting', on);
-    button.textContent = on ? 'Stop inspecting' : 'Inspect this page';
+    // Only the text changes, so the decorative arrow inside the button stays.
+    const text = button.querySelector('.btn-text') ?? button;
+    text.textContent = on ? 'Stop inspecting' : 'Inspect this page';
     status.textContent = on ? STATUS_ON : STATUS_OFF;
 
     for (const old of document.querySelectorAll('.inspect-label')) old.remove();

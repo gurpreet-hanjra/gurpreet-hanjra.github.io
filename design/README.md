@@ -24,13 +24,15 @@
 3. Build the page until they pass.
 
 ## Open decisions
-- **Hero image:** the journal screenshot for now.
+- **Hero image:** decided on 21 December. It's the aml-mini-agent terminal card from the LinkedIn banner, rebuilt in HTML (role="img" with a short description) and labelled "sample run, mock data".
 - **"GSH" mark:** a placeholder.
-- **Dark mode:** not designed yet, and not tested until it is (the test was dropped on 21 December).
+- **Dark mode:** for later. The page is light-only until it's designed, and its test was dropped.
+- **German and English versions:** for later.
+- **"GSH" mark:** left out until decided.
 
 ## Progress (21 December)
-- Done: `js/inspect.js` (labels), `js/main.js` (inspect toggle), and in `index.html` the skip link, inspect button and status message. Results strip done too. All tests pass (20 unit, 44 browser).
-- Next: the visual restyle.
+- Done: `js/inspect.js` (labels), `js/main.js` (inspect toggle), and in `index.html` the skip link, inspect button and status message. Results strip done too.
+- Restyle done: Mona Sans in `fonts/`, screenshots moved to `images/`, split hero, pill buttons, outlined project boxes. Light only. All tests pass (20 unit, 44 browser).
 
 ## Decided on 21 December
 - **Mobile navigation:** the section links wrap onto their own row at 375px, with no menu button.

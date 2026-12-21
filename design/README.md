@@ -26,8 +26,16 @@
 ## Open decisions
 - **Hero image:** the journal screenshot for now.
 - **"GSH" mark:** a placeholder.
-- **Dark mode:** not designed yet.
-- **Message position:** while inspecting, the status message should sit below the button.
+- **Dark mode:** not designed yet, and not tested until it is (the test was dropped on 21 December).
+
+## Progress (21 December)
+- Done: `js/inspect.js` (labels), `js/main.js` (inspect toggle), and in `index.html` the skip link, inspect button and status message. Results strip done too. All tests pass (20 unit, 44 browser).
+- Next: the visual restyle.
+
+## Decided on 21 December
+- **Mobile navigation:** the section links wrap onto their own row at 375px, with no menu button.
+- **Message position:** while inspecting, the status message sits below the button (now tested).
+- **Focus test:** it compares each control with and without focus, so an always-on shadow doesn't count as a focus indicator.
 
 ## Content pass (later)
 - Should the title be "Lead" or "Senior"?

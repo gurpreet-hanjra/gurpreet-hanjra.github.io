@@ -13,17 +13,32 @@ section{padding:56px 0 0}h2{color:var(--ink);font-size:1.8rem;border-bottom:1px 
 .grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
 article{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:20px;min-width:0}article p{margin:8px 0}
 article img{width:100%;border-radius:8px;margin-bottom:14px;border:1px solid var(--line)}
-.nums{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));margin-top:36px}
-.nums div{border-left:3px solid var(--blue);padding-left:14px}.nums b{display:block;font-size:2rem;color:var(--ink)}
+.tick{display:flex;padding:0;margin-top:36px;border-block:1.5px solid var(--ink);overflow:hidden}
+.pause{flex:none;width:56px;display:grid;place-items:center;border:0;border-right:1.5px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer}.pause:focus-visible{outline-offset:-5px}
+.tick .i-play,.tick.paused .i-pause{display:none}.tick.paused .i-play{display:block}
+.track{display:flex;width:max-content;animation:tick 40s linear infinite}.tick.paused .track{animation-play-state:paused}
+.track ul{display:flex;gap:48px;margin:0;padding:14px 48px 14px 24px;list-style:none;white-space:nowrap}
+.track b{font-size:1.25rem;color:var(--ink);margin-right:4px}
+@keyframes tick{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.track{animation:none;width:auto;flex:1}.track ul{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));white-space:normal;padding:16px}.track ul[aria-hidden]{display:none}.pause{display:none}.track b{display:block;font-size:2rem}}
 .tags{display:flex;flex-wrap:wrap;gap:6px;list-style:none;padding:0;margin:8px 0}.tags li{font-size:.8rem;border:1px solid var(--line);border-radius:99px;padding:2px 10px;background:var(--bg)}
-.links a{margin-right:14px}footer{margin-top:64px;padding:32px 0;border-top:1px solid var(--line)}
-</style></head><body><div class="w">
+.links a{margin-right:14px}
+button.btn{font:inherit;color:var(--blue);background:none;cursor:pointer}button:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.skip{position:absolute;left:12px;top:12px;z-index:10;background:var(--bg);padding:8px 14px;border-radius:8px;transform:translateY(-200%)}.skip:focus{transform:none}
+.actions{margin:16px 0 0}
+.inspect-status{margin:12px 0 0;max-width:340px;background:#141414;color:#fff;padding:14px 18px;border-radius:12px;font-size:15px}.inspect-status:empty{padding:0}
+.inspecting #inspect-toggle{background:#2F5BFF;border-color:#2F5BFF;color:#fff}
+.inspecting :is(h1,h2,h3,h4,h5,h6,nav,[data-inspect]){position:relative;outline:2.5px dashed #2F5BFF;outline-offset:6px}
+.inspecting .actions{margin-top:52px}.inspecting nav{margin-top:44px}.inspecting h2,.inspecting h3{margin-top:44px}
+.inspect-label{position:absolute;left:-8px;top:-36px;background:#2F5BFF;color:#fff;font:700 13px/1 system-ui,sans-serif;padding:6px 9px;border-radius:4px;white-space:nowrap;z-index:2;letter-spacing:0}footer{margin-top:64px;padding:32px 0;border-top:1px solid var(--line)}
+</style><script type="module" src="js/main.js"></script></head><body><a class="skip" href="#main">Skip to main content</a><div class="w">
 <nav aria-label="Sections"><a href="#work">Work</a><a href="#projects">Projects</a><a href="#lead">Leadership</a><a href="#contact">Contact</a></nav>
 <header><h1>Gurpreet Singh Hanjra</h1>
 <p class="lead">Lead Frontend Developer in Berlin with 19+ years of building products people use. React, TypeScript, Next.js and AI-assisted development.</p>
-<a class="btn" href="mailto:gurpreet.hanjra@gmail.com">Email me</a><a class="btn" href="https://github.com/gurpreet-hanjra">GitHub</a><a class="btn" href="https://linkedin.com/in/gurpreethanjra">LinkedIn</a>
-<div class="nums"><div><b>~10%</b>conversion lift, mainly from a one-touch login A/B test</div><div><b>10→6 days</b>time-to-ship after a shared design system</div><div><b>~70%</b>fewer service tickets after a graceful-degradation fix</div><div><b>15+</b>frontend developers hired and mentored</div></div></header>
-<main>
+<p class="actions"><a class="btn" href="mailto:gurpreet.hanjra@gmail.com" data-inspect>Email me</a><a class="btn" href="https://github.com/gurpreet-hanjra">GitHub</a><a class="btn" href="https://linkedin.com/in/gurpreethanjra">LinkedIn</a><button class="btn" type="button" id="inspect-toggle">Inspect this page</button></p>
+<p class="inspect-status" id="inspect-status" role="status" aria-live="polite"></p></header>
+<section class="tick" id="results" aria-label="Results"><button class="pause" type="button" id="results-toggle" aria-label="Pause scrolling results"><svg class="i-pause" viewBox="0 0 12 14" width="12" height="14" aria-hidden="true"><path d="M1 0h3.5v14H1zM7.5 0H11v14H7.5z" fill="currentColor"/></svg><svg class="i-play" viewBox="0 0 12 14" width="12" height="14" aria-hidden="true"><path d="M1 0l11 7-11 7z" fill="currentColor"/></svg></button><div class="track"><ul><li><b>~10%</b> conversion lift, mainly from a one-touch login A/B test</li><li><b>10→6 days</b> time-to-ship after a shared design system</li><li><b>~70%</b> fewer service tickets after a graceful-degradation fix</li><li><b>15+</b> frontend developers hired and mentored</li></ul><ul aria-hidden="true"><li><b>~10%</b> conversion lift, mainly from a one-touch login A/B test</li><li><b>10→6 days</b> time-to-ship after a shared design system</li><li><b>~70%</b> fewer service tickets after a graceful-degradation fix</li><li><b>15+</b> frontend developers hired and mentored</li></ul></div></section>
+<main id="main" tabindex="-1">
 <section id="work"><h2>Selected work at Verimi</h2><div class="grid">
 <article><h3>From paper contracts to signing on the spot</h3><p>I designed and built e-signature products used at the dealerships of a leading automotive group. Identification takes minutes and signing takes seconds, so the sale closes while the customer is still in the showroom.</p></article>
 <article><h3>A frontend platform built for partners</h3><p>I split a single-vendor monolith into micro-frontends with shared login, added a Next.js server-rendered app reused for white-label partners, and ran three identity providers in parallel.</p></article>

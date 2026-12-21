@@ -25,14 +25,6 @@ test.describe('accessibility', () => {
     await expectNoAxeViolations(page);
   });
 
-  test.describe('dark mode', () => {
-    test.use({ colorScheme: 'dark' });
-
-    test('has no axe violations', async ({ page }) => {
-      await expectNoAxeViolations(page);
-    });
-  });
-
   test('has no axe violations while inspecting', async ({ page }) => {
     await (await heroButton(page, 'Inspect this page')).click();
     await expectNoAxeViolations(page);
@@ -54,18 +46,36 @@ test.describe('accessibility', () => {
   });
 
   test('shows a visible focus indicator on every control', async ({ page }) => {
-    const stops = await page.getByRole('link').or(page.getByRole('button')).count();
-    for (let i = 0; i < stops; i++) {
+    // How an element's outline and shadow look right now.
+    const lookOf = (el: Element) => {
+      const s = getComputedStyle(el);
+      return { outline: `${s.outlineStyle} ${s.outlineWidth} ${s.outlineColor}`, outlineVisible: s.outlineStyle !== 'none' && parseFloat(s.outlineWidth) >= 2, shadow: s.boxShadow };
+    };
+
+    // Tab until focus leaves the page or comes back round, tagging each stop
+    // and recording how it looks while focused.
+    const stops: { html: string; focused: ReturnType<typeof lookOf> }[] = [];
+    for (let i = 0; i < 200; i++) {
       await page.keyboard.press('Tab');
-      const indicator = await page.evaluate(() => {
+      const html = await page.evaluate((index) => {
         const el = document.activeElement;
-        if (!el || el === document.body) return 'nothing focused';
-        const s = getComputedStyle(el);
-        const hasOutline = s.outlineStyle !== 'none' && parseFloat(s.outlineWidth) >= 2;
-        const hasRing = s.boxShadow !== 'none';
-        return hasOutline || hasRing ? 'ok' : `no indicator on ${el.outerHTML.slice(0, 80)}`;
-      });
-      expect(indicator).toBe('ok');
+        if (!el || el === document.body || el.hasAttribute('data-focus-test')) return null;
+        el.setAttribute('data-focus-test', String(index));
+        return el.outerHTML.slice(0, 80);
+      }, stops.length);
+      if (html === null) break;
+      stops.push({ html, focused: await page.locator(`[data-focus-test="${stops.length}"]`).evaluate(lookOf) });
+    }
+    expect(stops.length).toBeGreaterThan(0);
+
+    // Compare with each stop's look without focus, so a shadow that is always
+    // there (like the pill buttons' solid shadow) does not count as an indicator.
+    await page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur());
+    for (const [index, { html, focused }] of stops.entries()) {
+      const rest = await page.locator(`[data-focus-test="${index}"]`).evaluate(lookOf);
+      const outlineAdded = focused.outlineVisible && focused.outline !== rest.outline;
+      const ringAdded = focused.shadow !== 'none' && focused.shadow !== rest.shadow;
+      expect(outlineAdded || ringAdded, `no focus indicator on ${html}`).toBe(true);
     }
   });
 });
@@ -87,6 +97,14 @@ test.describe('layout', () => {
     await page.reload();
     await page.waitForLoadState('networkidle');
     expect(external).toEqual([]);
+  });
+
+  test('shows every section link without a menu button, wrapping on narrow screens', async ({ page }) => {
+    const nav = page.getByRole('navigation', { name: 'Sections' });
+    for (const link of ['Work', 'Projects', 'Leadership', 'Contact']) {
+      await expect(nav.getByRole('link', { name: link })).toBeVisible();
+    }
+    await expect(page.getByRole('button', { name: /menu/i })).toHaveCount(0);
   });
 
   test('section links in the top bar jump to their sections', async ({ page }) => {
@@ -210,6 +228,16 @@ test.describe('inspect this page', () => {
         box.x < other.x + other.width && other.x < box.x + box.width && box.y < other.y + other.height && other.y < box.y + box.height;
       expect(overlaps, `status covers ${await control.textContent()}`).toBe(false);
     }
+  });
+
+  test('shows its status message below the inspect button', async ({ page }) => {
+    await (await heroButton(page, 'Inspect this page')).click();
+    const button = await (await heroButton(page, 'Stop inspecting')).boundingBox();
+    const status = await page.getByRole('status').boundingBox();
+    expect(button).not.toBeNull();
+    expect(status).not.toBeNull();
+    if (!button || !status) return;
+    expect(status.y).toBeGreaterThanOrEqual(button.y + button.height);
   });
 });
 

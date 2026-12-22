@@ -88,6 +88,16 @@ test.describe('layout', () => {
     expect(overflow).toBe(0);
   });
 
+  test('has a favicon and a home screen icon, and both load as images', async ({ page, request }) => {
+    for (const rel of ['icon', 'apple-touch-icon']) {
+      const href = await page.locator(`link[rel="${rel}"]`).first().getAttribute('href', { timeout: 1_000 }).catch(() => null);
+      if (!href) throw new Error(`no <link rel="${rel}"> in the page`);
+      const response = await request.get(new URL(href, page.url()).href);
+      expect(response.ok(), `${rel} at ${href} loads`).toBe(true);
+      expect(response.headers()['content-type'], `${rel} is an image`).toMatch(/^image\//);
+    }
+  });
+
   test('loads everything from this site, with no third-party requests', async ({ page }) => {
     const external: string[] = [];
     page.on('request', (r) => {

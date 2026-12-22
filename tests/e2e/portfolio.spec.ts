@@ -176,6 +176,23 @@ test.describe('content stays the same during the redesign', () => {
     }
   });
 
+  test('lists the roles before Verimi as four entries, each a name with what was done there', async ({ page }) => {
+    const section = page.locator('section').filter({ has: page.getByRole('heading', { level: 2, name: 'Before Verimi', exact: true }) });
+    const entries = section.getByRole('listitem');
+    await expect(entries).toHaveCount(4);
+    const expected = [
+      ['finleap', 'White-label banking and D3.js dashboards'],
+      ['McKinsey & Company', 'Brought in React and GraphQL'],
+      ['Nagarro and NetEnt', 'Flash games to HTML5, live-dealer multiplayer'],
+      ['Earlier', 'Flash/Flex team lead roles'],
+    ] as const;
+    for (const [index, [name, work]] of expected.entries()) {
+      const entry = entries.nth(index);
+      await expect(entry.getByText(name, { exact: true })).toBeVisible();
+      await expect(entry.getByText(work, { exact: true })).toBeVisible();
+    }
+  });
+
   test('keeps the contact and profile links', async ({ page }) => {
     const banner = page.getByRole('banner');
     await expect(banner.getByRole('link', { name: 'Email me' })).toHaveAttribute('href', 'mailto:gurpreet.hanjra@gmail.com');

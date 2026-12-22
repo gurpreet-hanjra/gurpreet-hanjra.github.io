@@ -54,7 +54,7 @@ section{padding-top:128px}
 h2{font-size:clamp(36px,4.6vw,60px);font-stretch:125%;font-weight:900;letter-spacing:-.04em;line-height:1}
 h3{font-size:24px;font-stretch:112%;font-weight:800;line-height:1.2}
 #before .in{display:grid;grid-template-columns:5fr 6fr;gap:64px}
-#before p{font-size:21px}
+
 
 #projects h2{margin-bottom:48px}
 #projects .body{display:grid;gap:40px}
@@ -101,6 +101,15 @@ footer{margin-top:88px;padding:64px 0}
 #work article:nth-child(1) .art{background:var(--yellow)}#work article:nth-child(2) .art{background:var(--cyan)}#work article:nth-child(3) .art{background:var(--blue)}
 #lead article:nth-child(1) .art{background:var(--blue)}#lead article:nth-child(2) .art{background:var(--yellow)}#lead article:nth-child(3) .art{background:var(--cyan)}
 @media(max-width:760px){:is(#work,#lead) h2{margin-bottom:32px}:is(#work,#lead) .body{grid-template-columns:1fr;gap:24px}:is(#work,#lead) .art{min-height:0;padding:20px}:is(#work,#lead) .art svg{max-width:120px}:is(#work,#lead) .copy{padding:20px}}
+
+/* Before Verimi: a ruled list beside the heading */
+.history{border-top:var(--line)}
+.history li{display:grid;grid-template-columns:minmax(0,15em) 1fr;gap:24px;align-items:baseline;padding:22px 0;border-bottom:var(--line)}
+.history b{display:flex;align-items:center;gap:14px;font-size:22px;font-weight:800;font-stretch:115%;color:var(--ink);line-height:1.2}
+.history b::before{content:"";flex:none;width:14px;height:14px;border:var(--line);border-radius:50%;background:var(--dot)}
+.history li:nth-child(1){--dot:var(--yellow)}.history li:nth-child(2){--dot:var(--cyan)}.history li:nth-child(3){--dot:var(--blue)}.history li:nth-child(4){--dot:#fff}
+.history span{font-size:18px;color:var(--muted)}
+@media(max-width:760px){.history li{grid-template-columns:1fr;gap:6px;padding:18px 0}.history span{padding-left:28px}}
 </style><script type="module" src="js/main.js"></script></head><body>
 <a class="skip" href="#main">Skip to main content</a>
 <div class="bar"><nav aria-label="Sections"><a href="#work">Work</a><a href="#projects">Projects</a><a href="#lead">Leadership</a><a href="#contact">Contact</a></nav></div>
@@ -133,7 +142,7 @@ footer{margin-top:88px;padding:64px 0}
 <article><div class="art"><svg viewBox="0 0 120 120" aria-hidden="true"><rect x="18" y="20" width="92" height="88" rx="6" fill="#141414"/><rect x="14" y="16" width="92" height="88" rx="6" fill="#fff" stroke="#141414" stroke-width="1.5"/><path d="M26 88h70" stroke="#141414" stroke-width="1.5" stroke-linecap="round"/><rect x="34" y="58" width="20" height="30" fill="#C9F3F7" stroke="#141414" stroke-width="1.5"/><rect x="66" y="34" width="20" height="54" fill="#2F5BFF" stroke="#141414" stroke-width="1.5"/><g font-family="Mona Sans, sans-serif" font-weight="800" font-size="10" fill="#141414" text-anchor="middle"><text x="44" y="99">A</text><text x="76" y="99">B</text></g><path d="M62 26l14-4M76 22l-4-4M76 22l-4 4" stroke="#141414" stroke-width="1.8" stroke-linecap="round" fill="none"/></svg></div><div class="copy"><h3>Measuring, not guessing</h3><p>I ran a one-touch login A/B test and reviewed the results with Product on dashboards and database metrics.</p></div></article>
 <article><div class="art"><svg viewBox="0 0 120 120" aria-hidden="true"><rect x="14" y="26" width="80" height="68" rx="6" fill="#141414"/><rect x="10" y="22" width="80" height="68" rx="6" fill="#fff" stroke="#141414" stroke-width="1.5"/><path d="M10 34h80" stroke="#141414" stroke-width="1.5"/><g fill="#141414"><circle cx="18" cy="28" r="1.8"/><circle cx="24" cy="28" r="1.8"/><circle cx="30" cy="28" r="1.8"/></g><path d="M20 46h22M26 56h34M26 66h24M20 76h16" stroke="#141414" stroke-width="2.2" stroke-linecap="round"/><path d="M98 8c2 10 4 12 14 14-10 2-12 4-14 14-2-10-4-12-14-14 10-2 12-4 14-14z" fill="#FFF09A" stroke="#141414" stroke-width="1.5" stroke-linejoin="round"/><circle cx="88" cy="88" r="14" fill="#2F5BFF" stroke="#141414" stroke-width="1.5"/><path d="M81 88l5 5 9-10" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="copy"><h3>Working with AI agents</h3><p>I write the types and rules, the agent writes failing tests first, and I review every diff before it is committed.</p></div></article>
 </div></div></section>
-<section id="before"><div class="in"><h2>Before Verimi</h2><p>finleap (white-label banking and D3.js dashboards), McKinsey &amp; Company (brought in React and GraphQL), Nagarro and NetEnt (Flash games to HTML5, live-dealer multiplayer), and earlier Flash/Flex team lead roles.</p></div></section>
+<section id="before"><div class="in"><h2>Before Verimi</h2><ul class="history"><li><b>finleap</b><span>White-label banking and D3.js dashboards</span></li><li><b>McKinsey &amp; Company</b><span>Brought in React and GraphQL</span></li><li><b>Nagarro and NetEnt</b><span>Flash games to HTML5, live-dealer multiplayer</span></li><li><b>Earlier</b><span>Flash/Flex team lead roles</span></li></ul></div></section>
 </main>
 <footer id="contact"><div class="in"><h3>Let's talk</h3><p>Available immediately, open to relocation.<br><a class="mail" href="mailto:gurpreet.hanjra@gmail.com">gurpreet.hanjra@<wbr>gmail.com</a></p></div></footer>
 </body></html>

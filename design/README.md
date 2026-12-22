@@ -35,7 +35,9 @@
 - Restyle done: Mona Sans in `fonts/`, screenshots moved to `images/`, split hero, pill buttons, outlined project boxes. Light only. All tests pass (20 unit, 44 browser).
 
 - Follow-ups: the pause button sits above the moving text, hovering pauses the strip, the hero card links to the aml-mini-agent repo in a new tab, and the Verimi stories have drawings (`mockups/verimi-art.html`). Smooth scrolling respects Reduce motion.
-- 22 December: "Selected work at Verimi" and "How I lead" now have the heading on top and three cards in a row (stacked on mobile), and the leadership stories have drawings (`mockups/stories-row.html`). The layout options compared are in `mockups/verimi-layout-A.html` and `verimi-layout-B.html`. All tests pass (20 unit, 58 browser).
+- 22 December: "Selected work at Verimi" and "How I lead" now have the heading on top and three cards in a row (stacked on mobile), and the leadership stories have drawings (`mockups/stories-row.html`). The layout options compared are in `mockups/verimi-layout-A.html` and `verimi-layout-B.html`. 
+- 22 December: "Before Verimi" is a ruled list of four entries beside the heading (`mockups/before-A.html`, chosen over the cards in `before-B.html`).
+- Smooth scrolling: it works in the page, but a Chrome extension on the user's machine turns it off. The user kept the CSS approach. All tests pass (20 unit, 60 browser).
 
 ## Decided on 21 December
 - **Mobile navigation:** the section links wrap onto their own row at 375px, with no menu button.

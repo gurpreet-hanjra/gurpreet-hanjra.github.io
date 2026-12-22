@@ -119,6 +119,27 @@ test.describe('layout', () => {
     });
   });
 
+  test('puts each story section heading on top, with its three cards in a row on wide screens and stacked on narrow ones', async ({ page }) => {
+    const wide = (page.viewportSize()?.width ?? 0) >= 1000;
+    for (const name of ['Selected work at Verimi', 'How I lead']) {
+      const section = page.locator('section').filter({ has: page.getByRole('heading', { level: 2, name, exact: true }) });
+      const heading = await section.getByRole('heading', { level: 2 }).boundingBox();
+      const cards = await Promise.all((await section.locator('article').all()).map((card) => card.boundingBox()));
+      expect(cards, `${name} has three cards`).toHaveLength(3);
+      const [first, second, third] = cards;
+      if (!heading || !first || !second || !third) throw new Error(`${name}: a heading or card is not on screen`);
+
+      expect(first.y, `${name}: heading sits above the cards`).toBeGreaterThanOrEqual(heading.y + heading.height);
+      if (wide) {
+        for (const card of [second, third]) expect(Math.abs(card.y - first.y), `${name}: cards share a row`).toBeLessThanOrEqual(1);
+        expect(first.x < second.x && second.x < third.x, `${name}: cards run left to right`).toBe(true);
+      } else {
+        expect(first.y < second.y && second.y < third.y, `${name}: cards stack`).toBe(true);
+        for (const card of [second, third]) expect(Math.abs(card.x - first.x), `${name}: cards line up`).toBeLessThanOrEqual(1);
+      }
+    }
+  });
+
   test('section links in the top bar jump to their sections', async ({ page }) => {
     const nav = page.getByRole('navigation', { name: 'Sections' });
     for (const [link, heading] of [

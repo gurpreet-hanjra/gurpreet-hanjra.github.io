@@ -53,18 +53,7 @@ h1{font-size:clamp(44px,6.4vw,86px);font-stretch:125%;font-weight:900;line-heigh
 section{padding-top:128px}
 h2{font-size:clamp(36px,4.6vw,60px);font-stretch:125%;font-weight:900;letter-spacing:-.04em;line-height:1}
 h3{font-size:24px;font-stretch:112%;font-weight:800;line-height:1.2}
-#work .in,#lead .in,#before .in{display:grid;grid-template-columns:5fr 6fr;gap:64px}
-#work .body,#lead .body{display:grid;gap:40px}
-#work .body{gap:28px}
-#work article{display:grid;grid-template-columns:168px 1fr;border:var(--line);background:#fff}
-#work .art{border-right:var(--line);display:grid;place-items:center;padding:18px}
-#work .art svg{width:100%;height:auto;max-width:132px}
-#work article:nth-child(1) .art{background:var(--yellow)}
-#work article:nth-child(2) .art{background:var(--cyan)}
-#work article:nth-child(3) .art{background:var(--blue)}
-#work .copy{padding:24px 28px}
-@media(max-width:760px){#work article{grid-template-columns:1fr}#work .art{border-right:0;border-bottom:var(--line);padding:20px}#work .art svg{max-width:120px}#work .copy{padding:20px}}
-#work article p,#lead article p{margin-top:8px}
+#before .in{display:grid;grid-template-columns:5fr 6fr;gap:64px}
 #before p{font-size:21px}
 
 #projects h2{margin-bottom:48px}
@@ -87,7 +76,7 @@ footer h3{font-size:clamp(36px,4.6vw,60px);font-stretch:125%;font-weight:900;let
 
 @media(max-width:760px){
 .bar{padding:14px 20px;justify-content:flex-start}
-.hero,#projects article,#work .in,#lead .in,#before .in{grid-template-columns:1fr;gap:24px}
+.hero,#projects article,#before .in{grid-template-columns:1fr;gap:24px}
 .hero,#projects article{gap:0}
 .vis,.shot{border-right:0;border-bottom:var(--line);padding:28px 24px 36px}
 .vis{padding:28px 14px 36px}.term{transform:rotate(-1.5deg);box-shadow:6px 6px 0 var(--ink)}.term-top{font-size:13px;white-space:nowrap;padding:9px 12px}.term pre{padding:12px;font-size:10px}
@@ -100,6 +89,18 @@ footer{margin-top:88px;padding:64px 0}
 .track ul{padding:14px 36px 14px 20px;gap:36px}
 .pause{width:52px}
 }
+
+/* Story sections: heading on top, three cards in a row */
+:is(#work,#lead) h2{margin-bottom:48px}
+:is(#work,#lead) .body{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+:is(#work,#lead) article{display:grid;grid-template-rows:auto 1fr;border:var(--line);background:#fff}
+:is(#work,#lead) .art{border-bottom:var(--line);display:grid;place-items:center;padding:28px;min-height:190px}
+:is(#work,#lead) .art svg{width:100%;height:auto;max-width:130px}
+:is(#work,#lead) .copy{padding:24px 26px 28px}
+:is(#work,#lead) .copy p{margin-top:10px}
+#work article:nth-child(1) .art{background:var(--yellow)}#work article:nth-child(2) .art{background:var(--cyan)}#work article:nth-child(3) .art{background:var(--blue)}
+#lead article:nth-child(1) .art{background:var(--blue)}#lead article:nth-child(2) .art{background:var(--yellow)}#lead article:nth-child(3) .art{background:var(--cyan)}
+@media(max-width:760px){:is(#work,#lead) h2{margin-bottom:32px}:is(#work,#lead) .body{grid-template-columns:1fr;gap:24px}:is(#work,#lead) .art{min-height:0;padding:20px}:is(#work,#lead) .art svg{max-width:120px}:is(#work,#lead) .copy{padding:20px}}
 </style><script type="module" src="js/main.js"></script></head><body>
 <a class="skip" href="#main">Skip to main content</a>
 <div class="bar"><nav aria-label="Sections"><a href="#work">Work</a><a href="#projects">Projects</a><a href="#lead">Leadership</a><a href="#contact">Contact</a></nav></div>
@@ -128,9 +129,9 @@ footer{margin-top:88px;padding:64px 0}
 <article><div class="shot" aria-hidden="true"><ul class="flow"><li>Close</li><li>Escalate</li><li>Needs review</li></ul></div><div class="txt"><h3>AML Investigation Agent</h3><ul class="tags"><li>TypeScript</li><li>Gemini function calling</li><li>zod</li></ul><p>A practice agent with a hand-written loop. It returns close, escalate or needs review, and failed or invalid runs go to a person. Safety rules live in code, not only in the prompt.</p><p class="links"><a href="https://github.com/gurpreet-hanjra/aml-mini-agent">Code</a></p></div></article>
 </div></div></section>
 <section id="lead"><div class="in"><h2>How I lead</h2><div class="body">
-<article><h3>Disagreeing usefully</h3><p>Product wanted to ship a backend change before the frontend handled the new cases. I showed the blank-page scenarios and proposed a one-day fallback page instead of blocking the release.</p></article>
-<article><h3>Measuring, not guessing</h3><p>I ran a one-touch login A/B test and reviewed the results with Product on dashboards and database metrics.</p></article>
-<article><h3>Working with AI agents</h3><p>I write the types and rules, the agent writes failing tests first, and I review every diff before it is committed.</p></article>
+<article><div class="art"><svg viewBox="0 0 120 120" aria-hidden="true"><rect x="11" y="19" width="62" height="40" rx="10" fill="#141414"/><path d="M22 54l-4 14 16-12z" fill="#fff" stroke="#141414" stroke-width="1.5" stroke-linejoin="round"/><rect x="8" y="16" width="62" height="40" rx="10" fill="#fff" stroke="#141414" stroke-width="1.5"/><path d="M18 30h40M18 41h26" stroke="#141414" stroke-width="2.2" stroke-linecap="round"/><rect x="51" y="63" width="62" height="40" rx="10" fill="#141414"/><path d="M98 98l6 14-18-12z" fill="#FFF09A" stroke="#141414" stroke-width="1.5" stroke-linejoin="round"/><rect x="48" y="60" width="62" height="40" rx="10" fill="#FFF09A" stroke="#141414" stroke-width="1.5"/><path d="M68 80l6 6 13-13" fill="none" stroke="#141414" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="copy"><h3>Disagreeing usefully</h3><p>Product wanted to ship a backend change before the frontend handled the new cases. I showed the blank-page scenarios and proposed a one-day fallback page instead of blocking the release.</p></div></article>
+<article><div class="art"><svg viewBox="0 0 120 120" aria-hidden="true"><rect x="18" y="20" width="92" height="88" rx="6" fill="#141414"/><rect x="14" y="16" width="92" height="88" rx="6" fill="#fff" stroke="#141414" stroke-width="1.5"/><path d="M26 88h70" stroke="#141414" stroke-width="1.5" stroke-linecap="round"/><rect x="34" y="58" width="20" height="30" fill="#C9F3F7" stroke="#141414" stroke-width="1.5"/><rect x="66" y="34" width="20" height="54" fill="#2F5BFF" stroke="#141414" stroke-width="1.5"/><g font-family="Mona Sans, sans-serif" font-weight="800" font-size="10" fill="#141414" text-anchor="middle"><text x="44" y="99">A</text><text x="76" y="99">B</text></g><path d="M62 26l14-4M76 22l-4-4M76 22l-4 4" stroke="#141414" stroke-width="1.8" stroke-linecap="round" fill="none"/></svg></div><div class="copy"><h3>Measuring, not guessing</h3><p>I ran a one-touch login A/B test and reviewed the results with Product on dashboards and database metrics.</p></div></article>
+<article><div class="art"><svg viewBox="0 0 120 120" aria-hidden="true"><rect x="14" y="26" width="80" height="68" rx="6" fill="#141414"/><rect x="10" y="22" width="80" height="68" rx="6" fill="#fff" stroke="#141414" stroke-width="1.5"/><path d="M10 34h80" stroke="#141414" stroke-width="1.5"/><g fill="#141414"><circle cx="18" cy="28" r="1.8"/><circle cx="24" cy="28" r="1.8"/><circle cx="30" cy="28" r="1.8"/></g><path d="M20 46h22M26 56h34M26 66h24M20 76h16" stroke="#141414" stroke-width="2.2" stroke-linecap="round"/><path d="M98 8c2 10 4 12 14 14-10 2-12 4-14 14-2-10-4-12-14-14 10-2 12-4 14-14z" fill="#FFF09A" stroke="#141414" stroke-width="1.5" stroke-linejoin="round"/><circle cx="88" cy="88" r="14" fill="#2F5BFF" stroke="#141414" stroke-width="1.5"/><path d="M81 88l5 5 9-10" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="copy"><h3>Working with AI agents</h3><p>I write the types and rules, the agent writes failing tests first, and I review every diff before it is committed.</p></div></article>
 </div></div></section>
 <section id="before"><div class="in"><h2>Before Verimi</h2><p>finleap (white-label banking and D3.js dashboards), McKinsey &amp; Company (brought in React and GraphQL), Nagarro and NetEnt (Flash games to HTML5, live-dealer multiplayer), and earlier Flash/Flex team lead roles.</p></div></section>
 </main>

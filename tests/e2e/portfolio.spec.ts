@@ -196,8 +196,8 @@ test.describe('content stays the same during the redesign', () => {
   test('keeps the contact and profile links', async ({ page }) => {
     const banner = page.getByRole('banner');
     await expect(banner.getByRole('link', { name: 'Email me' })).toHaveAttribute('href', 'mailto:gurpreet.hanjra@gmail.com');
-    await expect(banner.getByRole('link', { name: 'GitHub', exact: true })).toHaveAttribute('href', 'https://github.com/gurpreet-hanjra');
-    await expect(banner.getByRole('link', { name: 'LinkedIn' })).toHaveAttribute('href', 'https://linkedin.com/in/gurpreethanjra');
+    await expect(banner.getByRole('link', { name: 'GitHub (opens in a new tab)', exact: true })).toHaveAttribute('href', 'https://github.com/gurpreet-hanjra');
+    await expect(banner.getByRole('link', { name: 'LinkedIn (opens in a new tab)', exact: true })).toHaveAttribute('href', 'https://linkedin.com/in/gurpreethanjra');
     await expect(page.getByRole('contentinfo').getByRole('link', { name: 'gurpreet.hanjra@gmail.com' })).toHaveAttribute(
       'href',
       'mailto:gurpreet.hanjra@gmail.com',
@@ -207,6 +207,29 @@ test.describe('content stays the same during the redesign', () => {
   test('keeps the project screenshots with their descriptions', async ({ page }) => {
     await expect(page.getByRole('img', { name: 'Fitness dashboard with a weight trend chart and workout advice' })).toBeVisible();
     await expect(page.getByRole('img', { name: 'Journal entry form with a mood choice and a week strip' })).toBeVisible();
+  });
+});
+
+test.describe('links', () => {
+  test('opens every link to another site in a new tab, and says so to screen readers', async ({ page }) => {
+    const outside = page.locator('a[href^="http"]');
+    expect(await outside.count()).toBeGreaterThan(0);
+    for (const link of await outside.all()) {
+      const href = await link.getAttribute('href');
+      await expect(link, `${href} opens a new tab`).toHaveAttribute('target', '_blank');
+      await expect(link, `${href} has rel=noopener`).toHaveAttribute('rel', /noopener/);
+      await expect(link, `${href} says it opens a new tab`).toHaveAccessibleName(/\(opens in a new tab\)$/);
+    }
+    for (const link of await page.locator('a[href^="mailto:"]').all()) {
+      await expect(link, 'email links open the mail app, not a new tab').not.toHaveAttribute('target', '_blank');
+    }
+  });
+
+  test('offers email, GitHub and LinkedIn in the footer', async ({ page }) => {
+    const footer = page.getByRole('contentinfo');
+    await expect(footer.getByRole('link', { name: 'gurpreet.hanjra@gmail.com', exact: true })).toHaveAttribute('href', 'mailto:gurpreet.hanjra@gmail.com');
+    await expect(footer.getByRole('link', { name: 'GitHub (opens in a new tab)', exact: true })).toHaveAttribute('href', 'https://github.com/gurpreet-hanjra');
+    await expect(footer.getByRole('link', { name: 'LinkedIn (opens in a new tab)', exact: true })).toHaveAttribute('href', 'https://linkedin.com/in/gurpreethanjra');
   });
 });
 
